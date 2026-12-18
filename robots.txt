@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saypace-english.github.io/sitemap.xml

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="Saypace acoustic logo">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#263046"/>
+      <stop offset="100%" stop-color="#141821"/>
+    </radialGradient>
+  </defs>
+  <rect width="108" height="108" rx="26" fill="url(#studioBg)"/>
+  <g transform="translate(54 53) scale(1.22) translate(-54 -53)">
+    <rect x="36" y="45" width="8" height="20" rx="4" fill="#F8F4EC"/>
+    <rect x="50" y="36" width="8" height="32" rx="4" fill="#F8F4EC"/>
+    <rect x="64" y="29" width="8" height="37" rx="4" fill="#F8F4EC"/>
+    <path d="M 31 72 Q 53 80 77 64" fill="none" stroke="#F2A65A" stroke-width="5.4" stroke-linecap="round"/>
+  </g>
+</svg>
