@@ -1,10 +1,10 @@
-/* Saypace Zero-Framework Progressive Enhancement (v3) — Android-Mobile-First, Local file:// Click Adapter, Strictly NO auto-language redirect & NO tracking */
+/* Saypace Zero-Framework Progressive Enhancement (v4) — Android Bezel Switcher, Local file:// Click Adapter, Strictly NO auto-language redirect & NO tracking */
 (function () {
   "use strict";
 
   var html = document.documentElement;
   var THEME_ORDER = ["midnight", "dawn", "parchment"];
-  var THEME_META_COLOR = { midnight: "#11141B", dawn: "#FAF7F2", parchment: "#F4EFE4" };
+  var THEME_META_COLOR = { midnight: "#0D1017", dawn: "#FAF7F2", parchment: "#F4EFE4" };
 
   var saved = null;
   try { saved = localStorage.getItem("saypace_theme"); } catch (e) {}
@@ -31,14 +31,13 @@
     }
   }
 
-  var currentTheme = html.getAttribute("data-theme") || "midnight";
-  applyTheme(currentTheme);
+  applyTheme(html.getAttribute("data-theme") || "midnight");
 
   /* Local file:// preview helper ONLY — zero effect on http:/https:/Googlebot! */
   var IS_FILE_PROTO = window.location.protocol === "file:";
   var ROOT_PREFIX = html.getAttribute("data-root") || "";
 
-  /* Two-Hop Zero-Cookie UTM -> Google Play single-encoded &referrer= pass-through (Wave 2 §3.3) */
+  /* Two-Hop Zero-Cookie UTM -> Google Play single-encoded &referrer= pass-through */
   try {
     var qs = new URLSearchParams(window.location.search);
     var src = qs.get("utm_source");
@@ -89,11 +88,33 @@
       }
     }
 
+    /* Hero Flagship Android Bezel Interactive 4-Screen Switcher */
+    var phoneBtn = ev.target.closest("[data-phone-shot]");
+    if (phoneBtn) {
+      var showcase = phoneBtn.closest("[data-phone-showcase]");
+      if (!showcase) return;
+      var img = showcase.querySelector("[data-phone-img]");
+      var nextSrc = phoneBtn.getAttribute("data-phone-shot");
+      var nextAlt = phoneBtn.getAttribute("data-phone-alt");
+      if (img && nextSrc && img.getAttribute("src") !== nextSrc) {
+        img.style.opacity = "0.25";
+        setTimeout(function () {
+          img.setAttribute("src", nextSrc);
+          if (nextAlt) img.setAttribute("alt", nextAlt);
+          img.style.opacity = "1";
+        }, 90);
+      }
+      var pTabs = showcase.querySelectorAll("[data-phone-shot]");
+      for (var t = 0; t < pTabs.length; t++) {
+        pTabs[t].setAttribute("aria-selected", pTabs[t] === phoneBtn ? "true" : "false");
+      }
+      return;
+    }
+
     var cycBtn = ev.target.closest("[data-cycle-theme]");
     if (cycBtn) {
       var cur = html.getAttribute("data-theme") || "midnight";
-      var nextIdx = (THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length;
-      var nextTheme = THEME_ORDER[nextIdx];
+      var nextTheme = THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length];
       applyTheme(nextTheme);
       try { localStorage.setItem("saypace_theme", nextTheme); } catch (e) {}
       return;
@@ -115,8 +136,8 @@
       var cards = [
         { old: "Could I please obtain a glass of water?", real: "Can I grab a glass of water?", ipa: "/kən aɪ ɡræb ə ɡlæs əv ˈwɔɾɚ/ · Flap-T /ɾ/" },
         { old: "What is the current progress of this task?", real: "Where are we at on this?", ipa: "/wɛr ɑr wi æt ɑn ðɪs/ · US Standup" },
-        { old: "I am going to review the email shortly.", real: "I'm gonna look over the email in a sec.", ipa: "/aɪm ˈɡʌnə lʊk ˈoʊvɚ ði ˈiːmeɪl/ · /ði/ + Vowel" },
-        { old: "Please wait a moment while I check.", real: "Hang on a sec, let me check.", ipa: "/hæŋ ɑn ə sɛk, lɛmi tʃɛk/ · Connected Speech" }
+        { old: "I am going to review the email shortly.", real: "I'm going to look over the email in a sec.", ipa: "/aɪm ˈɡʌnə lʊk ˈoʊvɚ ði ˈiːmeɪl/ · /ði/ + Vowel" },
+        { old: "Please wait a moment while I check.", real: "Hang on a sec—let me check for you.", ipa: "/hæŋ ɑn ə sɛk, lɛt mi tʃɛk/ · Connected Speech" }
       ];
       var item = cards[idx] || cards[0];
       var oldEl = wrap.querySelector("[data-u-old]");
