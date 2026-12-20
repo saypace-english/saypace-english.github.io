@@ -1893,3 +1893,37 @@ html[lang="fa"] .legal-summary-card { line-height: 1.72; }
   margin: 0 0 12px;
   font-size: 1.22rem;
 }
+
+/* v9 In-Place 32-Language Interactive Pillar Support + Native Phrase Translation + RTL Polish */
+.phrase-native {
+  margin: 6px 0 4px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--wave);
+  line-height: 1.5;
+}
+.phrase-native[hidden] { display: none; }
+.pillar-lang-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+html[dir="rtl"] .phrase-us,
+html[dir="rtl"] .phrase-ipa,
+html[dir="rtl"] .ipa-tile-sym,
+html[dir="rtl"] .ipa-tile-word,
+html[dir="rtl"] .ipa-big-sym {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .phrase-card,
+html[dir="rtl"] .direct-answer,
+html[dir="rtl"] .pillar-link-card {
+  text-align: right;
+}
+html[dir="rtl"] .direct-answer {
+  border-left: none;
+  border-right: 4px solid var(--accent);
+}
