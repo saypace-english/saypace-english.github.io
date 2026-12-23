@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="midnight" data-root="../" data-page-lang="en" data-beta-page="true" data-asset-ver="12">
+<html lang="en" dir="ltr" data-theme="midnight" data-root="../" data-page-lang="en" data-beta-page="true" data-asset-ver="13">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,15 +8,15 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="canonical" href="https://saypace-english.github.io/beta/">
   <meta name="theme-color" content="#0D1017">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=12">
-  <link rel="stylesheet" href="../assets/style.css?v=12">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=13">
+  <link rel="stylesheet" href="../assets/style.css?v=13">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" data-beta-home>
-        <img class="brand-mark" src="../assets/favicon.svg?v=12" width="34" height="34" alt="Saypace">
+        <img class="brand-mark" src="../assets/favicon.svg?v=13" width="34" height="34" alt="Saypace">
         <span><bdi dir="ltr">Saypace</bdi><span class="brand-sub"><bdi dir="ltr">Spoken English · Android</bdi></span></span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -96,7 +96,7 @@
           </button>
         </div>
         <div class="tablet-showcase" style="margin:18px 0 2px;">
-          <img data-localized-fg-img src="../assets/fg/en.webp?v=12" width="1024" height="500" fetchpriority="high" decoding="async" alt="Saypace: Spoken English">
+          <img data-localized-fg-img src="../assets/fg/en.webp?v=13" width="1024" height="500" fetchpriority="high" decoding="async" alt="Saypace: Spoken English">
         </div>
       </div>
     </section>
@@ -116,6 +116,14 @@
             <li>Use the EXACT SAME Gmail account in your browser as your Android Google Play Store.</li>
             <li>Opened this link inside a messaging or social app? Tap the menu (⋯) at the top right and select "Open in Chrome" first.</li>
           </ul>
+          <div class="beta-webview-card" id="beta-webview-card">
+            <strong class="beta-webview-title" data-beta-i18n="webview_title">Opened inside a social or chat app?</strong>
+            <p class="beta-webview-body" data-beta-i18n="webview_body">Built-in app browsers block Google sign-in. Tap below to open this guide in Chrome with your Google Play account already signed in:</p>
+            <div class="beta-webview-actions">
+              <a class="btn-play" id="beta-open-chrome" href="intent://saypace-english.github.io/beta/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fsaypace-english.github.io%2Fbeta%2F;end"><span data-beta-i18n="chrome_cta">Open in Chrome (1 Tap)</span></a>
+              <button type="button" class="btn-secondary" id="beta-copy-link"><span data-beta-i18n="copy_cta">Copy Link for Chrome</span></button>
+            </div>
+          </div>
         </div>
 
         <h2 class="beta-steps-h2" data-beta-i18n="steps_h2">3 Easy Steps to Join (Takes 2 Minutes)</h2>
@@ -148,6 +156,7 @@
               <li>On the official Google Play page, tap the blue "Become a tester" button.</li>
               <li>Tap "Download it on Google Play" (or tap the Store button below) and tap Install.</li>
             </ol>
+            <p class="beta-tip-box" data-beta-i18n="s2_warn_tip">Don't worry if Google Play's testing page shows a standard prerelease notice and no app icon — that is normal. You MUST tap the blue "Become a tester" button so Google Play counts your test!</p>
             <div><div class="beta-btn-stack"><a class="btn-play" href="https://play.google.com/apps/testing/com.saypace.spokenenglish" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1zm11.9 11.9-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0zM4.9 22.3l9.9-5.6-2.9-2.9-7.1 7.1c.1.5.1 1 .1 1.4zm0-20.6c0 .4 0 .9-.1 1.4l7.1 7.1 2.9-2.9-9.9-5.6z"/></svg><span data-beta-i18n="s2_note">Step 2: Accept Google Play Beta Invite</span></a><a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.saypace.spokenenglish" target="_blank" rel="noopener noreferrer"><span data-beta-i18n="s2_store_cta">Already a tester? Open in Google Play Store</span></a></div></div>
           </article>
 
@@ -158,6 +167,7 @@
             </div>
             <h3 data-beta-i18n="s3_title">Try Saypace &amp; Keep Installed for 14 Days</h3>
             <p data-beta-i18n="s3_body">Google Play requires testers to stay opted in for 14 continuous days before public launch. Zero login required and works in Airplane Mode.</p>
+            <p class="beta-tip-box" data-beta-i18n="s3_wifi_tip">Download size is ~143 MB (includes 5 offline AI engines &amp; 10 US voices). Wi-Fi is recommended — after installing once, Saypace works 100% offline with zero mobile data.</p>
             <ol class="beta-micro-steps" data-beta-list="s3_steps">
               <li>Open Saypace right after installing and speak a few American English sentences (zero account needed!).</li>
               <li>Practice 1–2 minutes every few days across 14 continuous days.</li>
@@ -168,6 +178,15 @@
             </div>
           </article>
         </div>
+
+        <section class="beta-mission-card" aria-labelledby="beta-mission-heading">
+          <h2 id="beta-mission-heading" data-beta-i18n="mission_h2">Optional 3-Minute Offline Challenge (Helps Us Polish v1.0)</h2>
+          <ol class="beta-micro-steps" data-beta-list="mission_items">
+            <li>Day 1 — 45 IPA Lab (0.55× Slow): After speaking a sentence, tap any red word to see the tongue diagram and hear 0.55× slow sound.</li>
+            <li>Day 2 — Airplane Mode Test: Turn on Airplane Mode and speak 2 daily American sentences to test 100% offline pronunciation scoring.</li>
+            <li>Day 3 — Free-Speech AI Roleplay: Try 1 café or workplace scenario in your own words, then share 1 honest suggestion in Google Play Private Feedback!</li>
+          </ol>
+        </section>
 
         <section class="beta-faq-section" aria-labelledby="beta-faq-heading">
           <h2 id="beta-faq-heading" class="beta-steps-h2" data-beta-i18n="faq_h2">Beginner Troubleshooting (Quick Fixes)</h2>
@@ -265,7 +284,7 @@
 
   <div class="mobile-install-dock" role="region" aria-label="Android Closed Beta">
     <div class="dock-brand">
-      <img src="../assets/favicon.svg?v=12" width="36" height="36" alt="">
+      <img src="../assets/favicon.svg?v=13" width="36" height="36" alt="">
       <div class="dock-text">
         <span class="dock-title"><bdi dir="ltr">Saypace</bdi></span>
         <span class="dock-sub" data-beta-i18n="dock_sub">14-Day Google Play Beta</span>
@@ -273,7 +292,7 @@
     </div>
     <a class="dock-cta" href="#step-join"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1zm11.9 11.9-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0zM4.9 22.3l9.9-5.6-2.9-2.9-7.1 7.1c.1.5.1 1 .1 1.4zm0-20.6c0 .4 0 .9-.1 1.4l7.1 7.1 2.9-2.9-9.9-5.6z"/></svg><span data-beta-i18n="dock_cta">Join Beta</span></a>
   </div>
-  <script src="../assets/beta-i18n.js?v=12" defer></script>
-  <script src="../assets/app.js?v=12" defer></script>
+  <script src="../assets/beta-i18n.js?v=13" defer></script>
+  <script src="../assets/app.js?v=13" defer></script>
 </body>
 </html>

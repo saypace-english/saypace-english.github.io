@@ -1688,6 +1688,72 @@ table { width: 100%; border-collapse: collapse; }
 .beta-rule-list li + li {
   margin-top: 6px;
 }
+.beta-webview-card {
+  margin-top: 14px;
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+}
+.beta-webview-card.is-webview {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+.beta-webview-title {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.beta-webview-body {
+  margin: 0 0 10px !important;
+  font-size: 0.83rem !important;
+  color: var(--text-muted) !important;
+  line-height: 1.52;
+}
+.beta-webview-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .beta-webview-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.beta-webview-actions .btn-play,
+.beta-webview-actions .btn-secondary {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 0.86rem;
+}
+.beta-tip-box {
+  margin: 0 0 14px !important;
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--wave) 10%, var(--bg-elev));
+  border: 1px solid color-mix(in srgb, var(--wave) 34%, transparent);
+  color: var(--text) !important;
+  font-size: 0.85rem !important;
+  line-height: 1.55;
+}
+.beta-mission-card {
+  margin: 22px 0 24px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--card-elev-sm);
+}
+.beta-mission-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+  color: var(--text);
+}
+.beta-mission-card .beta-micro-steps {
+  margin-bottom: 0;
+}
 
 .beta-steps {
   display: grid;

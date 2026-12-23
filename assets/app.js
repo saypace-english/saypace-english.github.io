@@ -315,6 +315,65 @@
     for (var fl = 0; fl < fgImgsLoc.length; fl++) {
       fgImgsLoc[fl].setAttribute("src", ROOT_PREFIX + "assets/fg/" + code + ".webp?v=" + ASSET_VER);
     }
+    var betaCanonicalUrl = "https://saypace-english.github.io/beta/" + (code && code !== "en" ? "?lang=" + encodeURIComponent(code) : "");
+    var chromeLink = document.getElementById("beta-open-chrome");
+    if (chromeLink) {
+      var intentPath = "saypace-english.github.io/beta/" + (code && code !== "en" ? "?lang=" + encodeURIComponent(code) : "");
+      chromeLink.setAttribute(
+        "href",
+        "intent://" + intentPath + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(betaCanonicalUrl) + ";end"
+      );
+    }
+    var copyBtn = document.getElementById("beta-copy-link");
+    if (copyBtn) {
+      copyBtn.setAttribute("data-copy-url", betaCanonicalUrl);
+      copyBtn.setAttribute("data-copy-done", d.copy_done || "Link Copied! Paste in Chrome");
+      copyBtn.setAttribute("data-copy-orig", d.copy_cta || "Copy Link for Chrome");
+      if (!copyBtn._saypaceBound) {
+        copyBtn._saypaceBound = true;
+        copyBtn.addEventListener("click", function () {
+          var targetUrl = copyBtn.getAttribute("data-copy-url") || window.location.href;
+          var doneTxt = copyBtn.getAttribute("data-copy-done") || "Copied!";
+          var origTxt = copyBtn.getAttribute("data-copy-orig") || "Copy Link";
+          var span = copyBtn.querySelector("span") || copyBtn;
+          function showCopied() {
+            span.textContent = doneTxt;
+            setTimeout(function () { span.textContent = origTxt; }, 2600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(targetUrl).then(showCopied, function () {
+              try {
+                var ta = document.createElement("textarea");
+                ta.value = targetUrl;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                showCopied();
+              } catch (e) {}
+            });
+          } else {
+            try {
+              var ta2 = document.createElement("textarea");
+              ta2.value = targetUrl;
+              ta2.style.position = "fixed";
+              ta2.style.opacity = "0";
+              document.body.appendChild(ta2);
+              ta2.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta2);
+              showCopied();
+            } catch (e2) {}
+          }
+        });
+      }
+    }
+    var webviewCard = document.getElementById("beta-webview-card");
+    if (webviewCard && /FBAN|FBAV|Instagram|Line\/|MicroMessenger|BytedanceWebview|TikTok|; wv\)/i.test(navigator.userAgent || "")) {
+      webviewCard.classList.add("is-webview");
+    }
     syncInternalLinks(code);
   }
 
