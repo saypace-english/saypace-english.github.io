@@ -13,7 +13,8 @@ Official static website for **Saypace: Spoken English** (`com.saypace.spokenengl
 
 ## Highlights
 - 44 indexable lightweight HTML5 pages (32 localized flagship pages + 10 high-volume interactive English audio guides + Privacy Policy & Terms of Use) + 1 `noindex` `/beta/` Android closed-testing hub.
-- 146 lazy-loaded 48 kHz studio General American audio clips (0 KB downloaded until tapped; `1.0×` / `0.7×` / `0.55×` pitch-preserved playback).
+- 146 lazy-loaded 48 kHz studio General American audio clips from our 10-voice audio engine (0 KB downloaded until tapped; `1.0×` / `0.7×` / `0.55×` pitch-preserved playback).
+- Official 32-language Android Closed Testing onboarding page (`/beta/`, `noindex,nofollow`) with Google Group (`saypace-testers@googlegroups.com`) and Google Play opt-in links.
 - Zero frameworks, zero tracking cookies, zero auto-language redirects, full RTL support (`ar`, `fa`, `ur`), and 3 WCAG AA eye-care themes.
 
 <!-- Recommended GitHub Repository Topics: american-english, ipa-chart, pronunciation, spoken-english, english-learning, android-app, offline-ai -->
