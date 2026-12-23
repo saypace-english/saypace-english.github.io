@@ -280,6 +280,10 @@
         menuLinks[m].removeAttribute("aria-current");
       }
     }
+    var fgImgsLoc = document.querySelectorAll("[data-localized-fg-img]");
+    for (var fl = 0; fl < fgImgsLoc.length; fl++) {
+      fgImgsLoc[fl].setAttribute("src", ROOT_PREFIX + "assets/fg/" + code + ".webp?v=" + ASSET_VER);
+    }
     syncInternalLinks(code);
   }
 
@@ -337,6 +341,10 @@
       } else {
         menuLinks[m].removeAttribute("aria-current");
       }
+    }
+    var fgImgsLoc = document.querySelectorAll("[data-localized-fg-img]");
+    for (var fl = 0; fl < fgImgsLoc.length; fl++) {
+      fgImgsLoc[fl].setAttribute("src", ROOT_PREFIX + "assets/fg/" + code + ".webp?v=" + ASSET_VER);
     }
     syncInternalLinks(code);
 
@@ -627,6 +635,10 @@
       if (fArt && s.flaptArt) fArt.textContent = s.flaptArt;
       if (fTip && s.flaptTip) fTip.textContent = s.flaptTip;
     }
+    var fgImgsEn = document.querySelectorAll("[data-localized-fg-img]");
+    for (var fi = 0; fi < fgImgsEn.length; fi++) {
+      fgImgsEn[fi].setAttribute("src", ROOT_PREFIX + "assets/fg/en.webp?v=" + ASSET_VER);
+    }
     syncInternalLinks("en");
   }
 
@@ -807,6 +819,10 @@
     if (fArt && phList[44]) fArt.textContent = phList[44][0];
     if (fTip && phList[44]) fTip.textContent = phList[44][1];
 
+    var fgImgsLoc = document.querySelectorAll("[data-localized-fg-img]");
+    for (var fl = 0; fl < fgImgsLoc.length; fl++) {
+      fgImgsLoc[fl].setAttribute("src", ROOT_PREFIX + "assets/fg/" + code + ".webp?v=" + ASSET_VER);
+    }
     syncInternalLinks(code);
   }
 
@@ -970,7 +986,11 @@
         safeNavigateHome(target, Boolean(manual));
         return;
       }
-      syncInternalLinks("en");
+      var fgImgsEn = document.querySelectorAll("[data-localized-fg-img]");
+    for (var fi = 0; fi < fgImgsEn.length; fi++) {
+      fgImgsEn[fi].setAttribute("src", ROOT_PREFIX + "assets/fg/en.webp?v=" + ASSET_VER);
+    }
+    syncInternalLinks("en");
       return;
     }
 

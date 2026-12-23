@@ -1,4 +1,2 @@
-# Saypace: Spoken English (com.saypace.spokenenglish) - AdMob Authorized Sellers
-# Replace pub-0000000000000000 with your real AdMob Publisher ID before uploading to your root domain!
-# Format required by Google AdMob: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Saypace: Spoken English (com.saypace.spokenenglish) - Official AdMob Authorized Sellers
+google.com, pub-1171858697665004, DIRECT, f08c47fec0942fa0
