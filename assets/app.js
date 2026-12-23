@@ -246,6 +246,37 @@
       }
     }
 
+    var listNodes = document.querySelectorAll("[data-beta-list]");
+    for (var ln = 0; ln < listNodes.length; ln++) {
+      var listKey = listNodes[ln].getAttribute("data-beta-list");
+      var arr = listKey && Array.isArray(d[listKey]) ? d[listKey] : null;
+      if (arr && arr.length) {
+        while (listNodes[ln].firstChild) listNodes[ln].removeChild(listNodes[ln].firstChild);
+        for (var liIdx = 0; liIdx < arr.length; liIdx++) {
+          var li = document.createElement("li");
+          li.textContent = arr[liIdx];
+          listNodes[ln].appendChild(li);
+        }
+      }
+    }
+
+    if (Array.isArray(d.faq_items) && d.faq_items.length) {
+      var faqQs = document.querySelectorAll("[data-beta-faq-q]");
+      for (var fq = 0; fq < faqQs.length; fq++) {
+        var qi = parseInt(faqQs[fq].getAttribute("data-beta-faq-q"), 10);
+        if (!isNaN(qi) && d.faq_items[qi] && d.faq_items[qi][0]) {
+          faqQs[fq].textContent = d.faq_items[qi][0];
+        }
+      }
+      var faqAs = document.querySelectorAll("[data-beta-faq-a]");
+      for (var fa = 0; fa < faqAs.length; fa++) {
+        var ai = parseInt(faqAs[fa].getAttribute("data-beta-faq-a"), 10);
+        if (!isNaN(ai) && d.faq_items[ai] && d.faq_items[ai][1]) {
+          faqAs[fa].textContent = d.faq_items[ai][1];
+        }
+      }
+    }
+
     if (d.themes && d.themes.length === 3) {
       var tEls = document.querySelectorAll("[data-beta-theme]");
       for (var t = 0; t < tEls.length; t++) {
