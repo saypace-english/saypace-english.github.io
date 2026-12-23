@@ -1738,6 +1738,78 @@ table { width: 100%; border-collapse: collapse; }
   font-size: 0.85rem !important;
   line-height: 1.55;
 }
+.beta-sync-box {
+  margin: 0 0 16px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-elev));
+  border: 1.5px solid color-mix(in srgb, var(--accent) 52%, transparent);
+  border-inline-start: 4px solid var(--accent);
+}
+.beta-sync-title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 850;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+.beta-sync-body {
+  margin: 0 0 11px !important;
+  font-size: 0.85rem !important;
+  color: var(--text) !important;
+  line-height: 1.58;
+}
+.beta-sync-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.beta-sync-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--accent);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.beta-sync-btn:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.beta-sync-status {
+  display: block;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--wave);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.beta-sync-status.is-done {
+  border-color: var(--wave);
+  background: color-mix(in srgb, var(--wave) 14%, var(--surface));
+  color: var(--text);
+}
+.beta-sync-status[hidden] { display: none; }
+html[lang="ur"] .beta-sync-body,
+html[lang="ur"] .beta-sync-title,
+html[lang="ur"] .beta-sync-status { line-height: 2.05; }
+html[lang="ar"] .beta-sync-body,
+html[lang="fa"] .beta-sync-body { line-height: 1.72; }
+html[dir="rtl"] .beta-sync-box { text-align: right; }
 .beta-mission-card {
   margin: 22px 0 24px;
   padding: 18px;

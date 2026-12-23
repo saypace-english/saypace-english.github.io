@@ -374,6 +374,52 @@
     if (webviewCard && /FBAN|FBAV|Instagram|Line\/|MicroMessenger|BytedanceWebview|TikTok|; wv\)/i.test(navigator.userAgent || "")) {
       webviewCard.classList.add("is-webview");
     }
+    var syncBtn = document.getElementById("beta-sync-timer-btn");
+    var syncStatus = document.getElementById("beta-sync-status");
+    if (syncBtn && syncStatus) {
+      syncBtn.setAttribute("data-timer-running", d.s2_timer_running || "Google Play syncing\u2026 {t} left (bookmark this page)");
+      syncBtn.setAttribute("data-timer-done", d.s2_timer_done || "20 min reached! Close & reopen Google Play Store, then tap Download below.");
+      function renderSyncTimer() {
+        var rawUntil = parseInt(safeStorageGet(localStorage, "saypace_sync_until") || "0", 10);
+        if (!rawUntil || isNaN(rawUntil)) {
+          syncStatus.hidden = true;
+          syncStatus.classList.remove("is-done");
+          return;
+        }
+        var remSec = Math.ceil((rawUntil - Date.now()) / 1000);
+        syncStatus.hidden = false;
+        if (remSec <= 0) {
+          syncStatus.textContent = "\u2705 " + (syncBtn.getAttribute("data-timer-done") || "");
+          syncStatus.classList.add("is-done");
+          if (window._saypaceSyncInterval) {
+            clearInterval(window._saypaceSyncInterval);
+            window._saypaceSyncInterval = null;
+          }
+          return;
+        }
+        var mins = Math.floor(remSec / 60);
+        var secs = remSec % 60;
+        var fmt = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+        var tpl = syncBtn.getAttribute("data-timer-running") || "{t}";
+        syncStatus.textContent = "\u23F3 " + tpl.replace("{t}", fmt);
+        syncStatus.classList.remove("is-done");
+      }
+      if (!syncBtn._saypaceTimerBound) {
+        syncBtn._saypaceTimerBound = true;
+        syncBtn.addEventListener("click", function () {
+          var targetTs = Date.now() + 20 * 60 * 1000;
+          safeStorageSet(localStorage, "saypace_sync_until", String(targetTs));
+          renderSyncTimer();
+          if (window._saypaceSyncInterval) clearInterval(window._saypaceSyncInterval);
+          window._saypaceSyncInterval = setInterval(renderSyncTimer, 1000);
+        });
+      }
+      renderSyncTimer();
+      var existingUntil = parseInt(safeStorageGet(localStorage, "saypace_sync_until") || "0", 10);
+      if (existingUntil > Date.now() && !window._saypaceSyncInterval) {
+        window._saypaceSyncInterval = setInterval(renderSyncTimer, 1000);
+      }
+    }
     syncInternalLinks(code);
   }
 

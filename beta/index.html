@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://saypace-english.github.io/assets/feature-graphic.jpg">
   <meta name="theme-color" content="#0D1017">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=13">
-  <link rel="stylesheet" href="../assets/style.css?v=13">
+  <link rel="stylesheet" href="../assets/style.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -169,6 +169,14 @@
               <li>Tap "Download it on Google Play" (or tap the Store button below) and tap Install.</li>
             </ol>
             <p class="beta-tip-box" data-beta-i18n="s2_warn_tip">Don't worry if Google Play's testing page shows a standard prerelease notice and no app icon — that is normal. You MUST tap the blue "Become a tester" button so Google Play counts your test!</p>
+            <div class="beta-sync-box" id="beta-sync-box" role="note">
+              <strong class="beta-sync-title" data-beta-i18n="s2_sync_title">⏳ Seeing "Try again" on Google Play? Wait 15–30 Min (Not a Bug!)</strong>
+              <p class="beta-sync-body" data-beta-i18n="s2_sync_body">Even after joining the Google Group and tapping "Become a tester", Google Play's servers officially take 15–30 minutes to sync your tester permission. Seeing "Try again" or "Item not found" right away is normal Google Play behavior — NOT an app bug. Bookmark this page, wait 15–30 minutes, close &amp; reopen Google Play Store (same Gmail), then tap Download below and Install will appear!</p>
+              <div class="beta-sync-actions">
+                <button type="button" class="beta-sync-btn" id="beta-sync-timer-btn"><span data-beta-i18n="s2_timer_cta">Start 20-Min Sync Timer</span></button>
+                <span class="beta-sync-status" id="beta-sync-status" aria-live="polite" hidden></span>
+              </div>
+            </div>
             <div><div class="beta-btn-stack"><a class="btn-play" href="https://play.google.com/apps/testing/com.saypace.spokenenglish" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1zm11.9 11.9-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0zM4.9 22.3l9.9-5.6-2.9-2.9-7.1 7.1c.1.5.1 1 .1 1.4zm0-20.6c0 .4 0 .9-.1 1.4l7.1 7.1 2.9-2.9-9.9-5.6z"/></svg><span data-beta-i18n="s2_note">Step 2: Accept Google Play Beta Invite</span></a><a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.saypace.spokenenglish" target="_blank" rel="noopener noreferrer"><span data-beta-i18n="s2_store_cta">Already a tester? Open in Google Play Store</span></a></div></div>
           </article>
 
@@ -204,8 +212,8 @@
           <h2 id="beta-faq-heading" class="beta-steps-h2" data-beta-i18n="faq_h2">Beginner Troubleshooting (Quick Fixes)</h2>
           <div class="beta-faq-list">
             <article class="beta-faq-card">
-              <h3 data-beta-faq-q="0">Says "App not available" or "Item not found"?</h3>
-              <p data-beta-faq-a="0">Two quick fixes: (1) Make sure you tapped "Join group" in Step 1 first; (2) Check that your browser and Google Play Store use the EXACT SAME Gmail account, then tap Step 2 again.</p>
+              <h3 data-beta-faq-q="0">Google Play says "Try again", "Item not found", or "App not available"?</h3>
+              <p data-beta-faq-a="0">Three quick fixes: (1) Google Play officially takes 15–30 minutes to sync your tester permission after joining the group and tapping "Become a tester" — seeing "Try again" right away is normal, NOT a bug; wait 15–30 min, close &amp; reopen Google Play Store, and retry; (2) make sure you tapped "Join group" in Step 1; (3) check that your browser and Google Play Store use the EXACT SAME Gmail account.</p>
             </article>
             <article class="beta-faq-card">
               <h3 data-beta-faq-q="1">Can't sign in or button won't open inside a chat/social app?</h3>
@@ -304,7 +312,7 @@
     </div>
     <a class="dock-cta" href="#step-join"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1zm11.9 11.9-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0zM4.9 22.3l9.9-5.6-2.9-2.9-7.1 7.1c.1.5.1 1 .1 1.4zm0-20.6c0 .4 0 .9-.1 1.4l7.1 7.1 2.9-2.9-9.9-5.6z"/></svg><span data-beta-i18n="dock_cta">Join Beta</span></a>
   </div>
-  <script src="../assets/beta-i18n.js?v=13" defer></script>
-  <script src="../assets/app.js?v=13" defer></script>
+  <script src="../assets/beta-i18n.js?v=14" defer></script>
+  <script src="../assets/app.js?v=14" defer></script>
 </body>
 </html>
